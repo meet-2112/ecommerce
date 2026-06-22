@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>E-Commerce Home</title>
+
+    <style>
+        body{
+            margin:0;
+            font-family: Arial, sans-serif;
+        }
+
+        header{
+            background:#222;
+            color:white;
+            padding:15px;
+            text-align:center;
+        }
+
+        nav{
+            background:#444;
+            padding:10px;
+            text-align:center;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin:0 15px;
+            font-weight:bold;
+        }
+
+        .banner{
+            width:100%;
+            height:400px;
+            background:url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da') center/cover;
+        }
+
+        .content{
+            padding:30px;
+            text-align:center;
+        }
+
+        .btn{
+            display:inline-block;
+            background:green;
+            color:white;
+            padding:10px 20px;
+            text-decoration:none;
+            border-radius:5px;
+            margin:10px;
+        }
+
+        .products{
+            display:flex;
+            justify-content:center;
+            gap:20px;
+            flex-wrap:wrap;
+            margin-top:30px;
+        }
+
+        .card{
+            width:250px;
+            border:1px solid #ddd;
+            padding:15px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .card img{
+            width:100%;
+            height:200px;
+            object-fit:cover;
+        }
+
+        footer{
+            background:#222;
+            color:white;
+            text-align:center;
+            padding:15px;
+            margin-top:30px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>My E-Commerce Website</h1>
+    </header>
+
+    <!-- Navigation -->
+   <nav>
+
+    <a href="{% url 'home' %}">Home</a>
+
+    {% if user.is_authenticated %}
+
+        <a href="{% url 'products' %}">Products</a>
+
+        <a href="{% url 'contact' %}">Contact</a>
+
+        <a href="{% url 'profile' %}">My Profile</a>
+
+        <a href="{% url 'logout' %}">Logout</a>
+
+        <span style="color:white;">
+            Welcome, {{ user.username }}
+        </span>
+
+    {% else %}
+
+        <a href="{% url 'register' %}">Register</a>
+
+        <a href="{% url 'login' %}">Login</a>
+
+    {% endif %}
+
+</nav>
+    <!-- Banner Image -->
+    <div class="banner"></div>
+
+    <!-- Content -->
+    <div class="content">
+
+        <h2>Welcome To Online Shopping</h2>
+
+        <p>
+            Buy the latest Fashion, Electronics, Shoes,
+            Watches and many more products at the best price.
+        </p>
+
+        <a href="{% url 'register' %}" class="btn">
+            Register Now
+        </a>
+
+        <a href="{% url 'login' %}" class="btn">
+            Login
+        </a>
+
+        <!-- Product Section -->
+        <div class="products">
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff" alt="">
+                <h3>Shoes</h3>
+                <p>Latest Sports Shoes</p>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9" alt="">
+                <h3>Mobile</h3>
+                <p>Smart Phones Collection</p>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30" alt="">
+                <h3>Watch</h3>
+                <p>Premium Watches</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 My E-Commerce Website | All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>
