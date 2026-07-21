@@ -37,7 +37,11 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-     'accounts',
+    'accounts',
+    'cart',
+    'orders',
+    'contact',
+    'viewproduct',
 ]
 
 MIDDLEWARE = [
@@ -124,3 +128,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
+RAZORPAY_KEY_ID = "rzp_test_TA8J7x9U6Jrs8S"
+
+RAZORPAY_KEY_SECRET = "8S3IXPh8nGBclQF0nSfF4xxH"

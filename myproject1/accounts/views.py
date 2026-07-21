@@ -1,11 +1,12 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.models import User
-from django.contrib.auth import authenticate, login
+from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
-from .models import Product
-from django.contrib.auth import logout
+from django.contrib.auth.decorators import login_required
+from viewproduct.models import Product
 
 
+# Register
 def register(request):
 
     if request.method == "POST":
@@ -14,7 +15,6 @@ def register(request):
         email = request.POST.get("email")
         password = request.POST.get("password")
 
-        # Username check
         if User.objects.filter(username=username).exists():
 
             messages.error(
@@ -40,6 +40,7 @@ def register(request):
     return render(request, "register.html")
 
 
+# Login
 def user_login(request):
 
     if request.method == "POST":
@@ -67,24 +68,12 @@ def user_login(request):
     return render(request, "login.html")
 
 
+# Home Page
 def home(request):
     return render(request, "home.html")
 
-def products(request):
-    return render(request, "products.html")
 
-def contact(request):
-    return render(request, "contact.html")
-
-def profile(request):
-    return render(request, "profile.html")
-
-
-
-def user_logout(request):
-    logout(request)
-    return redirect("home")
-
+# Products Page
 def products(request):
 
     all_products = Product.objects.all()
@@ -92,5 +81,53 @@ def products(request):
     return render(
         request,
         "products.html",
-        {"products": all_products}
+        {
+            "products": all_products
+        }
     )
+
+
+# Product Details Page
+def product_details(request, id):
+
+    product = get_object_or_404(
+        Product,
+        id=id
+    )
+
+    return render(
+        request,
+        "product_details.html",
+        {
+            "product": product
+        }
+    )
+
+
+# Contact Page
+def contact(request):
+    return render(request, "contact.html")
+
+
+# Profile Page
+def profile(request):
+    return render(request, "profile.html")
+
+
+# Logout
+def user_logout(request):
+
+    logout(request)
+
+    return redirect("home")
+
+#myprofile
+
+@login_required
+def myprofile(request):
+
+    user = request.user
+
+    return render(request, "myprofile.html", {
+        "user": user
+    })
