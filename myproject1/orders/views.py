@@ -40,7 +40,7 @@ def order(request):
             "email": request.POST.get("email"),
             "address": request.POST.get("address")
         }
-
+        print(request.session["customer"])  
         return redirect("payment")
 
     context = {
@@ -59,6 +59,8 @@ def payment(request):
     if not cart:
         return redirect("products")
 
+    customer = request.session.get("customer", {})
+
     total = 0
 
     for product_id, quantity in cart.items():
@@ -67,18 +69,27 @@ def payment(request):
 
         total += product.price * quantity
 
-    client = razorpay.Client(
-        auth=(
-            settings.RAZORPAY_KEY_ID,
-            settings.RAZORPAY_KEY_SECRET
-        )
-    )
-
     razorpay_order = client.order.create({
         "amount": int(total * 100),
         "currency": "INR",
         "payment_capture": 1
     })
+
+    request.session["razorpay_order_id"] = razorpay_order["id"]
+
+    context = {
+        "razorpay_key": settings.RAZORPAY_KEY_ID,
+        "razorpay_order_id": razorpay_order["id"],
+        "amount": razorpay_order["amount"],
+        "total": total,
+
+        # 👇 આ 3 line ઉમેરો
+        "customer_name": customer.get("name"),
+        "customer_email": customer.get("email"),
+        "customer_address": customer.get("address"),
+    }
+
+    return render(request, "payment.html", context)
 
     request.session["razorpay_order_id"] = razorpay_order["id"]
 
